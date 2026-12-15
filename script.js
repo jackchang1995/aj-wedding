@@ -460,119 +460,50 @@
   }
 
   /* ========================================================================
-     8. 背景音樂控制（優先 music/bgm.mp3，若無則使用柔和八音盒合成旋律）
+     8. 背景音樂控制（直接同步呼叫原生 HTML5 audio 播放 music/bgm.mp3，支援手機媒體通道）
      ======================================================================== */
   function initMusicPlayer() {
     const btn = $("#music-toggle");
     const audioEl = $("#bgm-audio");
-    if (!btn) return;
+    if (!btn || !audioEl) return;
 
-    let isPlaying = false;
-    let audioFileReady = false;
-    let synthCtx = null;
-    let synthTimer = null;
-    let stepIndex = 0;
-
-    const melodyHz = [
-      659.25, 587.33, 523.25, 493.88, 440.00, 392.00, 440.00, 493.88,
-      523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 493.88, 587.33
-    ];
-
-    if (audioEl) {
-      const musicSources = ["music/bgm.mp3", "music/bgm.m4a"];
-      let srcIdx = 0;
-      const tryNextAudio = () => {
-        if (srcIdx >= musicSources.length) {
-          audioFileReady = false;
-          return;
-        }
-        audioEl.src = musicSources[srcIdx++];
-      };
-      audioEl.addEventListener("canplay", () => {
-        audioFileReady = true;
-      });
-      audioEl.addEventListener("error", () => {
-        audioFileReady = false;
-        tryNextAudio();
-      });
-      tryNextAudio();
-    }
-
-    function playMusicBoxNote(freq) {
-      if (!synthCtx) return;
-      const now = synthCtx.currentTime;
-      const osc = synthCtx.createOscillator();
-      const gain = synthCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.05, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
-
-      osc.connect(gain);
-      gain.connect(synthCtx.destination);
-      osc.start(now);
-      osc.stop(now + 1.2);
-    }
-
-    function startSynthLoop() {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) {
-        showToast("請於 music/ 資料夾放入 bgm.mp3 即可播放音樂");
-        return false;
-      }
-      if (!synthCtx) {
-        synthCtx = new AudioCtx();
-      }
-      if (synthCtx.state === "suspended") {
-        synthCtx.resume().catch(() => {});
-      }
-      playMusicBoxNote(melodyHz[stepIndex % melodyHz.length]);
-      stepIndex += 1;
-      clearInterval(synthTimer);
-      synthTimer = setInterval(() => {
-        playMusicBoxNote(melodyHz[stepIndex % melodyHz.length]);
-        stepIndex += 1;
-      }, 680);
-      return true;
-    }
-
-    function stopSynthLoop() {
-      clearInterval(synthTimer);
-      synthTimer = null;
+    if (!audioEl.getAttribute("src")) {
+      audioEl.setAttribute("src", "music/bgm.mp3");
     }
 
     function setPlayingUI(playing) {
-      isPlaying = playing;
       btn.classList.toggle("is-playing", playing);
       btn.setAttribute("aria-pressed", playing ? "true" : "false");
     }
 
+    audioEl.addEventListener("play", () => setPlayingUI(true));
+    audioEl.addEventListener("pause", () => setPlayingUI(false));
+    audioEl.addEventListener("ended", () => setPlayingUI(false));
+
     btn.addEventListener("click", () => {
-      if (isPlaying) {
-        if (audioEl && !audioEl.paused) audioEl.pause();
-        stopSynthLoop();
+      if (!audioEl.paused) {
+        audioEl.pause();
         setPlayingUI(false);
         return;
       }
 
-      if (audioEl && audioFileReady) {
-        setPlayingUI(true);
-        audioEl.play().catch(() => {
-          audioFileReady = false;
-          if (startSynthLoop()) {
-            showToast("播放柔和背景音樂（亦可於 music/ 放入 bgm.mp3）");
-          } else {
-            setPlayingUI(false);
-          }
-        });
-        return;
+      try {
+        if ("audioSession" in navigator && navigator.audioSession) {
+          navigator.audioSession.type = "playback";
+        }
+      } catch {
+        // 忽略不支援 audioSession 的瀏覽器
       }
 
-      if (startSynthLoop()) {
+      const playPromise = audioEl.play();
+      if (playPromise && typeof playPromise.then === "function") {
         setPlayingUI(true);
-        showToast("播放柔和背景音樂（亦可於 music/ 放入 bgm.mp3）");
+        playPromise.catch(() => {
+          setPlayingUI(false);
+          showToast("音樂載入中，請再點擊一次播放");
+        });
+      } else {
+        setPlayingUI(true);
       }
     });
   }

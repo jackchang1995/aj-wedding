@@ -704,10 +704,10 @@
   <!-- 輕提示 Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- 背景音樂元素 -->
-  <audio id="bgm-audio" loop preload="metadata"></audio>
+  <!-- 背景音樂元素（直接由原生 HTML5 audio 播放，支援手機靜音模式媒體通道） -->
+  <audio id="bgm-audio" src="music/bgm.mp3" loop preload="auto" playsinline></audio>
 
   <script src="config.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
