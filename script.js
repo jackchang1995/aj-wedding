@@ -56,10 +56,11 @@
       }
     }
 
-    if (Array.isArray(cfg.timeline) && cfg.timeline.length === 4) {
+    if (Array.isArray(cfg.timeline) && cfg.timeline.length > 0) {
       const tlContainer = $("#timeline-items");
       if (tlContainer) {
         tlContainer.innerHTML = "";
+        tlContainer.className = `timeline-items tl-count-${cfg.timeline.length}`;
         cfg.timeline.forEach((item, idx) => {
           const sideClass = idx % 2 === 0 ? "tl-left" : "tl-right";
           const article = document.createElement("article");
@@ -69,11 +70,15 @@
               <span class="tl-time"></span>
               <h3 class="tl-title"></h3>
             </div>
-            <p class="tl-en"></p>
           `;
-          $(".tl-time", article).textContent = item.time;
-          $(".tl-title", article).textContent = item.title;
-          $(".tl-en", article).textContent = item.en;
+          $(".tl-time", article).textContent = item.time || "";
+          $(".tl-title", article).textContent = item.title || "";
+          if (item.en && item.en.trim()) {
+            const enEl = document.createElement("p");
+            enEl.className = "tl-en";
+            enEl.textContent = item.en;
+            article.appendChild(enEl);
+          }
           tlContainer.appendChild(article);
         });
       }
