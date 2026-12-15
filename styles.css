@@ -1,0 +1,1437 @@
+/* ==========================================================================
+   A & J｜張永琛 JACK & 李盈慧 Amber 電子喜帖樣式表
+   Warm Cream (#F7F4EF) × Deep Crimson (#990000) Editorial Lookbook
+   ========================================================================== */
+
+:root {
+  --bg-cream: #F7F4EF;
+  --bg-outer: #EAE4DC;
+  --bg-card: #FCFBF8;
+  --bg-placeholder-top: #EFEAE2;
+  --bg-placeholder-bottom: #E6DFD4;
+  --crimson: #990000;
+  --crimson-dark: #7A0000;
+  --ink: #141414;
+  --ink-muted: #6E655E;
+  --hairline: rgba(20, 20, 20, 0.14);
+  --sheet-width: 430px;
+
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "WindSong", "Cormorant Garamond", cursive;
+  --font-handwriting: "LXGW WenKai TC", "Kaiti TC", "DFKai-SB", serif;
+  --font-en-light: "DM Sans", "Noto Sans TC", sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-outer);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+/* 外層舞台與紙張質感置中畫布 */
+.page-stage {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background-color: var(--bg-outer);
+}
+
+.invitation-sheet {
+  position: relative;
+  width: 100%;
+  max-width: var(--sheet-width);
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  padding-bottom: 56px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.024'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 481px) {
+  .page-stage {
+    padding: 0 16px;
+  }
+  .invitation-sheet {
+    box-shadow: 0 24px 70px rgba(40, 28, 20, 0.13);
+  }
+}
+
+/* ==========================================================================
+   浮動控制鈕（錨定於 430px 畫布左右緣）
+   ========================================================================== */
+.floating-controls {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--sheet-width);
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.float-btn {
+  pointer-events: auto;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease-editorial), background-color 0.25s ease, opacity 0.3s ease;
+}
+
+.float-btn:active {
+  transform: scale(0.94);
+}
+
+.float-music {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(152, 141, 126, 0.38);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+}
+
+.float-music:hover {
+  background: rgba(153, 0, 0, 0.8);
+}
+
+.float-music .icon-note {
+  width: 17px;
+  height: 17px;
+}
+
+.float-music .music-slash {
+  position: absolute;
+  width: 20px;
+  height: 1.6px;
+  background: #ffffff;
+  transform: rotate(-42deg);
+  transition: opacity 0.25s ease;
+}
+
+.float-music.is-playing {
+  background: rgba(153, 0, 0, 0.88);
+}
+
+.float-music.is-playing .music-slash {
+  opacity: 0;
+}
+
+.float-music.is-playing .icon-note {
+  animation: spinSlow 5.5s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.floating-bottom-right {
+  position: absolute;
+  right: 14px;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.float-top {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(247, 244, 239, 0.92);
+  border: 1px solid rgba(20, 20, 20, 0.16);
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  box-shadow: 0 4px 12px rgba(20, 20, 20, 0.08);
+}
+
+.float-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.float-top svg {
+  width: 16px;
+  height: 16px;
+}
+
+.float-line {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(153, 0, 0, 0.86);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  line-height: 1;
+  gap: 2px;
+  box-shadow: 0 6px 16px rgba(153, 0, 0, 0.22);
+}
+
+.float-line:hover {
+  background: var(--crimson-dark);
+}
+
+.float-line svg {
+  width: 15px;
+  height: 15px;
+}
+
+.float-map {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.62);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  color: #ffffff;
+  font-size: 9px;
+  line-height: 1;
+  gap: 2px;
+  box-shadow: 0 6px 16px rgba(20, 20, 20, 0.15);
+}
+
+.float-map:hover {
+  background: var(--crimson);
+}
+
+.float-map svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ==========================================================================
+   共用文字、雙語手寫標題與細線插圖元件
+   ========================================================================== */
+.eyebrow-upper {
+  margin: 0;
+  font-family: var(--font-en-light);
+  font-size: 11px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.script-title {
+  margin: 0;
+  font-family: var(--font-script);
+  color: var(--crimson);
+  font-weight: 400;
+  line-height: 1.55;
+  padding: 4px 4px;
+  overflow: visible;
+}
+
+.editorial-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.editorial-heading .en-heading {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 2.2px;
+  color: var(--crimson);
+}
+
+.editorial-heading .zh-handwriting {
+  font-family: var(--font-handwriting);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+
+.editorial-heading-sm {
+  margin-bottom: 4px;
+}
+
+.editorial-heading-sm .en-heading {
+  font-size: 16px;
+}
+
+.editorial-heading-sm .zh-handwriting {
+  font-size: 16px;
+}
+
+.ribbon-svg {
+  filter: drop-shadow(0 2px 3px rgba(90, 0, 5, 0.14));
+}
+
+.ink-illust {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.ink-illust svg {
+  display: block;
+}
+
+.illust-letter {
+  margin-top: 20px;
+}
+
+.illust-letter svg {
+  width: 78px;
+  height: auto;
+}
+
+.illust-champagne {
+  margin: 2px auto 18px;
+}
+
+.illust-champagne svg {
+  width: 60px;
+  height: auto;
+}
+
+.illust-cheers svg {
+  width: 48px;
+  height: auto;
+}
+
+.illust-table {
+  margin-top: 26px;
+}
+
+.illust-table svg {
+  width: 136px;
+  height: auto;
+}
+
+/* ==========================================================================
+   照片插槽與自動適配版型
+   ========================================================================== */
+.photo-slot {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--bg-placeholder-top), var(--bg-placeholder-bottom));
+  border-radius: 0;
+  user-select: none;
+}
+
+.photo-slot.has-photo {
+  cursor: zoom-in;
+}
+
+.photo-slot img.slot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s var(--ease-editorial);
+}
+
+.photo-slot.has-photo img.slot-img {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .photo-slot.has-photo:hover img.slot-img {
+    transform: scale(1.025);
+  }
+}
+
+.photo-slot.has-photo .slot-placeholder {
+  display: none;
+}
+
+.slot-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+  border: 1px solid rgba(153, 0, 0, 0.14);
+  outline: 1px solid rgba(255, 255, 255, 0.45);
+  outline-offset: -7px;
+  color: var(--ink-muted);
+}
+
+.slot-num {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 2.2px;
+  color: var(--crimson);
+  margin-bottom: 4px;
+}
+
+.slot-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.8px;
+}
+
+.slot-meta {
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--ink-muted);
+  letter-spacing: 0.3px;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   1. 封面主視覺 Hero (A & J · 張永琛 JACK & 李盈慧 Amber)
+   ========================================================================== */
+.sec-hero {
+  padding: 46px 24px 24px;
+  text-align: center;
+}
+
+.hero-monogram {
+  margin: 18px auto 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 240px;
+}
+
+.monogram-rule {
+  flex: 1;
+  height: 1px;
+  background: rgba(153, 0, 0, 0.35);
+}
+
+.monogram-text {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  line-height: 1;
+  color: var(--crimson);
+}
+
+.hero-script {
+  margin-top: 2px;
+  font-size: 29px;
+}
+
+.couple-names {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--ink);
+}
+
+.person-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.3;
+}
+
+.person-block .name-zh {
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  color: var(--ink);
+}
+
+.person-block .name-en {
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--crimson);
+}
+
+.couple-names .amp {
+  color: var(--crimson);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  margin-top: -6px;
+}
+
+.hero-frame-wrap {
+  position: relative;
+  width: 248px;
+  margin: 34px auto 0;
+}
+
+.photo-oval {
+  aspect-ratio: 2 / 2.85;
+  border-radius: 50%;
+}
+
+.photo-oval img.slot-img {
+  object-position: 50% 18%;
+}
+
+.photo-oval .slot-placeholder {
+  border-radius: 50%;
+  outline-offset: -10px;
+}
+
+.hero-ribbon-svg {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 318px;
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hero-tagline {
+  margin: 26px 0 0;
+  font-family: var(--font-en-light);
+  font-size: 12px;
+  letter-spacing: 2.4px;
+  color: var(--crimson);
+}
+
+/* ==========================================================================
+   2. 序言詩句與直式寫真 02
+   ========================================================================== */
+.sec-poem {
+  padding: 26px 28px 24px;
+  text-align: center;
+}
+
+.poem-lines p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 2.45;
+  color: var(--ink);
+  letter-spacing: 0.6px;
+}
+
+.photo-portrait-sm {
+  width: 232px;
+  aspect-ratio: 2 / 3;
+  margin: 28px auto 0;
+}
+
+.bow-tag-row {
+  margin: 18px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.small-bow-svg {
+  width: 68px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   3. 婚禮倒數計時
+   ========================================================================== */
+.sec-countdown {
+  padding: 28px 24px 32px;
+  text-align: center;
+}
+
+.section-subhead {
+  margin: 0;
+  font-size: 12.5px;
+  letter-spacing: 1.5px;
+  color: var(--ink);
+}
+
+.countdown-script {
+  margin-top: 8px;
+  font-size: 27px;
+}
+
+.countdown-grid {
+  margin: 24px auto 0;
+  max-width: 300px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.cd-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cd-num {
+  font-family: var(--font-serif);
+  font-size: 33px;
+  line-height: 1.1;
+  font-weight: 500;
+  color: var(--crimson);
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-unit {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--crimson);
+  letter-spacing: 1px;
+}
+
+.quote-divider {
+  margin: 30px 0 0;
+  font-size: 12px;
+  color: var(--ink);
+  letter-spacing: 0.8px;
+}
+
+/* ==========================================================================
+   4. 畫報故事與錯落拼貼 (Photos 03–06)
+   ========================================================================== */
+.sec-editorial-story {
+  padding: 20px 26px 26px;
+}
+
+.story-lead-wrap {
+  position: relative;
+  width: 262px;
+  margin: 0 auto;
+}
+
+.photo-portrait-md {
+  aspect-ratio: 2 / 3;
+}
+
+/* 錯落雙圖 04 & 05 */
+.stagger-spread {
+  margin-top: 44px;
+}
+
+.stagger-row-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.stagger-photo4-box {
+  position: relative;
+  width: 44%;
+  flex-shrink: 0;
+}
+
+.photo-portrait-xs {
+  aspect-ratio: 2 / 3;
+}
+
+.stagger-copy-right {
+  flex: 1;
+  padding-top: 22px;
+  text-align: left;
+}
+
+.stagger-copy-right p {
+  margin: 0;
+  font-family: var(--font-en-light);
+  font-size: 12px;
+  line-height: 2.25;
+  color: var(--crimson);
+}
+
+.stagger-row-bottom {
+  margin-top: -18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.stagger-copy-left {
+  width: 34%;
+  padding-bottom: 24px;
+  font-size: 12px;
+  line-height: 2.2;
+  color: var(--ink);
+  letter-spacing: 1px;
+}
+
+.stagger-copy-left p {
+  margin: 0;
+}
+
+.stagger-copy-left .slash-mark {
+  margin-top: 6px;
+  font-family: var(--font-en-light);
+  letter-spacing: 2px;
+  color: var(--ink-muted);
+}
+
+.stagger-photo5-box {
+  position: relative;
+  width: 58%;
+  flex-shrink: 0;
+}
+
+.photo-portrait-sm-alt {
+  aspect-ratio: 2 / 3;
+}
+
+.story-prose {
+  margin-top: 42px;
+  padding-left: 16px;
+}
+
+.story-prose p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 2.45;
+  color: var(--ink);
+  letter-spacing: 0.6px;
+}
+
+.story-landscape-wrap {
+  margin-top: 32px;
+}
+
+.photo-slot-rel {
+  position: relative;
+  width: 94%;
+  margin: 0 auto;
+}
+
+.photo-landscape-md {
+  aspect-ratio: 3 / 2;
+}
+
+/* ==========================================================================
+   5. 婚禮當日流程 (S 型酒紅緞帶軸線)
+   ========================================================================== */
+.sec-timeline {
+  padding: 20px 20px 36px;
+}
+
+.timeline-stage {
+  position: relative;
+  width: 100%;
+  min-height: 390px;
+}
+
+.timeline-ribbon-svg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 390px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.timeline-items {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 390px;
+}
+
+.tl-item {
+  position: absolute;
+  width: 39%;
+}
+
+.tl-left {
+  left: 2px;
+  text-align: left;
+}
+
+.tl-right {
+  right: 2px;
+  text-align: left;
+}
+
+.tl-1 { top: 44px; }
+.tl-2 { top: 120px; }
+.tl-3 { top: 198px; }
+.tl-4 { top: 274px; }
+
+.tl-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tl-time {
+  font-family: var(--font-en-light);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--crimson);
+}
+
+.tl-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  color: var(--ink);
+}
+
+.tl-en {
+  margin: 4px 0 0;
+  font-family: var(--font-en-light);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--crimson);
+}
+
+/* ==========================================================================
+   6. 滿版橫幅寫真 Photo 07
+   ========================================================================== */
+.sec-fullbleed {
+  padding-top: 22px;
+}
+
+.fullbleed-kicker {
+  padding: 0 28px 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.kicker-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-en-light);
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 1.8px;
+  color: var(--crimson);
+}
+
+.fullbleed-photo-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.photo-fullbleed {
+  aspect-ratio: 3 / 2;
+}
+
+/* ==========================================================================
+   7. TIME/ 婚禮時間・香檳插圖與月曆
+   ========================================================================== */
+.sec-calendar {
+  padding: 40px 26px 26px;
+}
+
+.date-spotlight {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  margin: 0 auto 24px;
+  max-width: 282px;
+  border-top: 1px solid rgba(153, 0, 0, 0.35);
+  border-bottom: 1px solid rgba(153, 0, 0, 0.35);
+  color: var(--crimson);
+}
+
+.date-spot-year {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+
+.date-spot-sep {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: rgba(153, 0, 0, 0.45);
+}
+
+.date-spot-md {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.date-spot-week {
+  font-family: var(--font-en-light);
+  font-size: 10.5px;
+  letter-spacing: 1.8px;
+  padding: 2px 7px;
+  border: 1px solid rgba(153, 0, 0, 0.4);
+  color: var(--crimson);
+}
+
+.calendar-card {
+  width: 282px;
+  margin: 0 auto;
+}
+
+.cal-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  color: var(--crimson);
+}
+
+.cal-month-day {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cal-month {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.cal-day-slash {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.cal-year {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  letter-spacing: 1.2px;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  color: var(--crimson);
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(153, 0, 0, 0.65);
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 6px;
+  padding-top: 10px;
+  text-align: center;
+}
+
+.cal-cell {
+  position: relative;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-en-light);
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+.cal-cell.is-target {
+  color: var(--crimson);
+  font-weight: 500;
+}
+
+.cal-heart-svg {
+  position: absolute;
+  width: 30px;
+  height: 28px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cal-date-summary {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.cal-date-summary p {
+  margin: 0;
+}
+
+.date-main {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--ink);
+}
+
+.date-lunar {
+  margin-top: 6px !important;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  color: var(--ink-muted);
+}
+
+.cal-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   按鈕共用樣式
+   ========================================================================== */
+.btn-primary,
+.btn-outline,
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--crimson);
+  color: #ffffff;
+  border: 1px solid var(--crimson);
+}
+
+.btn-primary:hover {
+  background-color: var(--crimson-dark);
+  border-color: var(--crimson-dark);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(20, 20, 20, 0.35);
+}
+
+.btn-outline:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+/* ==========================================================================
+   8. ADDRESS/ 婚禮地點與互動地圖（酒紅細邊框）
+   ========================================================================== */
+.sec-venue {
+  padding: 36px 28px 30px;
+  text-align: center;
+}
+
+.venue-info {
+  margin-top: 6px;
+}
+
+.venue-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--ink);
+}
+
+.venue-address {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  letter-spacing: 0.6px;
+  color: var(--ink);
+}
+
+.venue-phone-row {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.venue-phone-row a {
+  color: var(--crimson);
+  text-decoration: none;
+}
+
+.venue-phone-row a:hover {
+  text-decoration: underline;
+}
+
+.map-frame-wrap {
+  position: relative;
+  margin: 22px auto 0;
+  width: 100%;
+  max-width: 336px;
+  height: 225px;
+  border: 1px solid rgba(153, 0, 0, 0.45);
+  background: linear-gradient(155deg, var(--bg-placeholder-top), var(--bg-placeholder-bottom));
+  overflow: hidden;
+}
+
+.map-fallback-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  z-index: 1;
+}
+
+.map-fallback-hint small {
+  font-size: 10.5px;
+}
+
+.map-frame-wrap iframe {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.venue-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   8.5 LINE/ 官方帳號專屬區塊
+   ========================================================================== */
+.sec-line {
+  padding: 20px 26px 28px;
+}
+
+.line-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid rgba(153, 0, 0, 0.24);
+  padding: 28px 22px 26px;
+  text-align: center;
+}
+
+.line-bow-svg {
+  width: 44px;
+  height: auto;
+  margin: -48px auto 8px;
+  display: block;
+}
+
+.line-title {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--ink);
+}
+
+.line-desc {
+  margin: 10px auto 0;
+  max-width: 270px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--ink-muted);
+}
+
+.btn-line {
+  margin-top: 18px;
+  background-color: var(--crimson);
+  color: #ffffff;
+  border: 1px solid var(--crimson);
+  padding: 10px 22px;
+}
+
+.btn-line:hover {
+  background-color: var(--crimson-dark);
+  border-color: var(--crimson-dark);
+}
+
+.btn-line svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   9. 雙圖拼接與致謝語 (Photos 09–10，依 2:3 + 3:2 完美等高)
+   ========================================================================== */
+.sec-duo {
+  padding: 20px 26px 24px;
+}
+
+.duo-grid {
+  display: grid;
+  grid-template-columns: 4fr 9fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.duo-left-wrap,
+.duo-right-wrap {
+  position: relative;
+}
+
+.photo-duo-left {
+  aspect-ratio: 2 / 3;
+}
+
+.photo-duo-right {
+  aspect-ratio: 3 / 2;
+}
+
+.duo-quote-row {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.duo-quote {
+  margin: 0;
+  text-align: right;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+
+.closing-script {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 29px;
+}
+
+.closing-message {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.closing-message p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 2.45;
+  color: var(--ink);
+  letter-spacing: 0.6px;
+}
+
+/* ==========================================================================
+   10. 壓軸蝴蝶結寫真 (Photo 11) 與頁尾
+   ========================================================================== */
+.sec-footer {
+  padding: 24px 26px 40px;
+  text-align: center;
+}
+
+.closing-frame-wrap {
+  position: relative;
+  width: 264px;
+  margin: 20px auto 0;
+}
+
+.photo-portrait-lg {
+  aspect-ratio: 2 / 3;
+}
+
+.footer-en {
+  margin: 34px 0 0;
+  font-family: var(--font-en-light);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  color: var(--crimson);
+}
+
+.footer-zh {
+  margin-top: 24px;
+}
+
+.footer-zh p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 2.3;
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+
+.footer-monogram {
+  margin: 28px 0 0;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  letter-spacing: 2.6px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   捲動進場動畫與緞帶描邊動畫（僅套用於 .s-curve-main 描邊路徑）
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease-editorial), transform 0.8s var(--ease-editorial);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.s-curve-main {
+  transition: stroke-dashoffset 0.85s var(--ease-editorial);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .float-music.is-playing .icon-note {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   燈箱預覽 Modal & Toast
+   ========================================================================== */
+.lightbox[hidden],
+.toast[hidden] {
+  display: none;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 14, 12, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 120;
+  padding: 24px;
+}
+
+.lb-figure {
+  margin: 0;
+  max-width: 90vw;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lb-figure img {
+  max-width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+}
+
+.lb-figure figcaption {
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.lb-btn {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-btn:hover {
+  background: var(--crimson);
+}
+
+.lb-close { top: 20px; right: 20px; }
+.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  background: rgba(20, 20, 20, 0.9);
+  color: #ffffff;
+  padding: 9px 18px;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  z-index: 130;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
