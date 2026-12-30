@@ -493,10 +493,11 @@
   }
 
   /* ========================================================================
-     8. 背景音樂控制（直接同步呼叫原生 HTML5 audio 播放 music/bgm.mp3，支援手機媒體通道）
+     8. 背景音樂控制（載入即自動播放 music/bgm.mp3，若受瀏覽器限制則於首次輕觸自動解鎖）
      ======================================================================== */
   function initMusicPlayer() {
     const btn = $("#music-toggle");
+    const hint = $("#music-hint");
     const audioEl = $("#bgm-audio");
     if (!btn || !audioEl) return;
 
@@ -504,22 +505,15 @@
       audioEl.setAttribute("src", "music/bgm.mp3");
     }
 
+    let userMuted = false;
+    let unlockArmed = false;
+
     function setPlayingUI(playing) {
       btn.classList.toggle("is-playing", playing);
       btn.setAttribute("aria-pressed", playing ? "true" : "false");
     }
 
-    audioEl.addEventListener("play", () => setPlayingUI(true));
-    audioEl.addEventListener("pause", () => setPlayingUI(false));
-    audioEl.addEventListener("ended", () => setPlayingUI(false));
-
-    btn.addEventListener("click", () => {
-      if (!audioEl.paused) {
-        audioEl.pause();
-        setPlayingUI(false);
-        return;
-      }
-
+    function setPlaybackSession() {
       try {
         if ("audioSession" in navigator && navigator.audioSession) {
           navigator.audioSession.type = "playback";
@@ -527,17 +521,94 @@
       } catch {
         // 忽略不支援 audioSession 的瀏覽器
       }
+    }
 
+    function onFirstGesture(e) {
+      if (userMuted || !audioEl.paused) {
+        disarmUnlock();
+        return;
+      }
+      if (e && e.target && (btn.contains(e.target) || (hint && hint.contains(e.target)))) {
+        return;
+      }
+      tryPlay({ silentFail: true });
+    }
+
+    function armUnlock() {
+      if (hint) hint.hidden = false;
+      if (unlockArmed) return;
+      unlockArmed = true;
+      document.addEventListener("click", onFirstGesture, true);
+      document.addEventListener("touchend", onFirstGesture, true);
+      document.addEventListener("pointerdown", onFirstGesture, true);
+      document.addEventListener("keydown", onFirstGesture, true);
+    }
+
+    function disarmUnlock() {
+      if (hint) hint.hidden = true;
+      if (!unlockArmed) return;
+      unlockArmed = false;
+      document.removeEventListener("click", onFirstGesture, true);
+      document.removeEventListener("touchend", onFirstGesture, true);
+      document.removeEventListener("pointerdown", onFirstGesture, true);
+      document.removeEventListener("keydown", onFirstGesture, true);
+    }
+
+    function tryPlay({ silentFail }) {
+      setPlaybackSession();
       const playPromise = audioEl.play();
       if (playPromise && typeof playPromise.then === "function") {
         setPlayingUI(true);
-        playPromise.catch(() => {
-          setPlayingUI(false);
-          showToast("音樂載入中，請再點擊一次播放");
-        });
+        playPromise
+          .then(() => {
+            disarmUnlock();
+            setPlayingUI(true);
+          })
+          .catch(() => {
+            setPlayingUI(false);
+            if (silentFail) {
+              if (!userMuted) armUnlock();
+            } else {
+              showToast("音樂載入中，請再點擊一次播放");
+            }
+          });
       } else {
+        disarmUnlock();
         setPlayingUI(true);
       }
+    }
+
+    audioEl.addEventListener("play", () => {
+      disarmUnlock();
+      setPlayingUI(true);
+    });
+    audioEl.addEventListener("pause", () => setPlayingUI(false));
+    audioEl.addEventListener("ended", () => setPlayingUI(false));
+
+    if (hint) {
+      hint.addEventListener("click", (e) => {
+        e.stopPropagation();
+        userMuted = false;
+        tryPlay({ silentFail: false });
+      });
+    }
+
+    btn.addEventListener("click", () => {
+      if (!audioEl.paused) {
+        userMuted = true;
+        disarmUnlock();
+        audioEl.pause();
+        setPlayingUI(false);
+        return;
+      }
+      userMuted = false;
+      tryPlay({ silentFail: false });
+    });
+
+    // 載入後立即嘗試自動播放；亦支援 LINE / WeChat 內建瀏覽器橋接事件
+    tryPlay({ silentFail: true });
+    document.addEventListener("WeixinJSBridgeReady", () => {
+      if (!userMuted && audioEl.paused) tryPlay({ silentFail: true });
     });
   }
 

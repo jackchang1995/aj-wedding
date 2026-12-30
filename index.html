@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&family=LXGW+WenKai+TC:wght@300;400&family=Noto+Sans+TC:wght@300;400;500&family=WindSong:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <!-- 全域共用酒紅絲絨漸層定義（供所有可愛蝴蝶結 SVG 引用） -->
@@ -45,6 +45,8 @@
   <div class="page-stage">
     <!-- 浮動全域控制鈕（錨定於喜帖欄位內緣） -->
     <div class="floating-controls" aria-label="快捷功能">
+      <span id="music-hint" class="music-hint" hidden>輕觸開啟音樂</span>
+
       <button
         id="music-toggle"
         class="float-btn float-music"
@@ -758,9 +760,9 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- 背景音樂元素（直接由原生 HTML5 audio 播放，支援手機靜音模式媒體通道） -->
-  <audio id="bgm-audio" src="music/bgm.mp3" loop preload="auto" playsinline></audio>
+  <audio id="bgm-audio" src="music/bgm.mp3" loop autoplay preload="auto" playsinline></audio>
 
   <script src="config.js?v=5"></script>
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

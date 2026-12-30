@@ -134,6 +134,33 @@ a {
   background: rgba(153, 0, 0, 0.8);
 }
 
+.music-hint[hidden] {
+  display: none;
+}
+
+.music-hint {
+  position: absolute;
+  top: 23px;
+  right: 58px;
+  pointer-events: auto;
+  cursor: pointer;
+  background: rgba(153, 0, 0, 0.86);
+  color: #ffffff;
+  font-size: 10.5px;
+  letter-spacing: 0.6px;
+  line-height: 1.2;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(153, 0, 0, 0.22);
+  animation: hintPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.96; transform: translateX(0); }
+  50% { opacity: 0.72; transform: translateX(-2px); }
+}
+
 .float-music .icon-note {
   width: 17px;
   height: 17px;
