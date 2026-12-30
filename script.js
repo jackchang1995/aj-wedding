@@ -4,6 +4,9 @@
   let cfg = window.WEDDING_CONFIG || {};
   const loadedGallery = []; // { id, src, label }
   let countdownIntervalId = null;
+  let stopAutoScroll = () => {};
+  let pauseAutoScrollForInteraction = () => {};
+  let onLightboxCloseResume = () => {};
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -235,6 +238,7 @@
   function openLightboxById(id) {
     const idx = loadedGallery.findIndex((item) => item.id === id);
     if (idx === -1) return;
+    stopAutoScroll();
     currentLightboxIdx = idx;
     const lb = $("#lightbox");
     if (!lb) return;
@@ -248,6 +252,7 @@
     if (!lb || lb.hidden) return;
     lb.hidden = true;
     document.body.style.overflow = "";
+    onLightboxCloseResume();
   }
 
   function initLightbox() {
@@ -464,12 +469,14 @@
     }
 
     $("#map-jump")?.addEventListener("click", () => {
+      pauseAutoScrollForInteraction();
       $("#venue-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     const topBtn = $("#back-to-top");
     if (topBtn) {
       topBtn.addEventListener("click", () => {
+        pauseAutoScrollForInteraction();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
@@ -581,7 +588,189 @@
   }
 
   /* ========================================================================
-     10. 即時編輯器 postMessage 橋接（供 editor.html 即時更新預覽）
+     10. 平滑自動滑動（手動滑動暫停後，停頓 2 秒自動繼續；按鈕手動暫停則維持暫停）
+     ======================================================================== */
+  function initAutoScroll() {
+    const btn = $("#autoscroll-toggle");
+    const scCfg = cfg.autoScroll || {};
+    const enabled = scCfg.enabled !== false;
+    const delayMs = Number.isFinite(scCfg.delayMs) ? scCfg.delayMs : 2200;
+    const resumeIdleMs = Number.isFinite(scCfg.resumeIdleMs) ? scCfg.resumeIdleMs : 2000;
+    const speedPxPerSec = Number.isFinite(scCfg.speedPxPerSec) ? scCfg.speedPxPerSec : 45;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let running = false;
+    let userPausedManually = !enabled || prefersReduced;
+    let isTouching = false;
+    let rafId = null;
+    let startTimer = null;
+    let resumeTimer = null;
+    let lastTs = 0;
+    let carry = 0;
+
+    function isLightboxOpen() {
+      const lb = $("#lightbox");
+      return Boolean(lb && !lb.hidden);
+    }
+
+    function setUI(active) {
+      if (!btn) return;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    }
+
+    function isAtBottom() {
+      return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    }
+
+    function clearTimers() {
+      if (startTimer !== null) {
+        clearTimeout(startTimer);
+        startTimer = null;
+      }
+      if (resumeTimer !== null) {
+        clearTimeout(resumeTimer);
+        resumeTimer = null;
+      }
+    }
+
+    function stop() {
+      clearTimers();
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      running = false;
+      carry = 0;
+      setUI(false);
+    }
+
+    function scheduleIdleResume() {
+      if (resumeTimer !== null) {
+        clearTimeout(resumeTimer);
+        resumeTimer = null;
+      }
+      if (userPausedManually || isTouching || document.hidden || isLightboxOpen() || isAtBottom()) {
+        return;
+      }
+      resumeTimer = setTimeout(() => {
+        resumeTimer = null;
+        if (!userPausedManually && !isTouching && !document.hidden && !isLightboxOpen() && !isAtBottom()) {
+          start();
+        }
+      }, resumeIdleMs);
+    }
+
+    function pauseForInteraction() {
+      stop();
+      if (!userPausedManually && !isTouching && !document.hidden && !isLightboxOpen() && !isAtBottom()) {
+        scheduleIdleResume();
+      }
+    }
+
+    function step(ts) {
+      if (!running) return;
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min((ts - lastTs) / 1000, 0.05);
+      lastTs = ts;
+
+      if (isAtBottom()) {
+        stop();
+        return;
+      }
+
+      carry += speedPxPerSec * dt;
+      const px = Math.trunc(carry);
+      if (px !== 0) {
+        carry -= px;
+        window.scrollBy({ top: px, left: 0, behavior: "instant" });
+      }
+
+      rafId = requestAnimationFrame(step);
+    }
+
+    function start() {
+      stop();
+      if (isAtBottom()) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      running = true;
+      lastTs = 0;
+      carry = 0;
+      setUI(true);
+      rafId = requestAnimationFrame(step);
+    }
+
+    stopAutoScroll = stop;
+    pauseAutoScrollForInteraction = pauseForInteraction;
+    onLightboxCloseResume = () => {
+      if (!userPausedManually) scheduleIdleResume();
+    };
+
+    if (btn) {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (running) {
+          userPausedManually = true;
+          stop();
+          showToast("已暫停自動滑動");
+        } else {
+          userPausedManually = false;
+          start();
+          showToast("已開啟自動滑動（手動滑動後停 2 秒自動繼續）");
+        }
+      });
+    }
+
+    // 使用者手動介入時立刻讓出控制權，停頓 2 秒無操作後自動恢復下滑
+    window.addEventListener("wheel", pauseForInteraction, { passive: true });
+    window.addEventListener("touchstart", (e) => {
+      if (btn && btn.contains(e.target)) return;
+      isTouching = true;
+      stop();
+    }, { passive: true });
+    window.addEventListener("touchend", () => {
+      if (!isTouching) return;
+      isTouching = false;
+      if (!running && !userPausedManually) {
+        scheduleIdleResume();
+      }
+    }, { passive: true });
+    window.addEventListener("touchcancel", () => {
+      isTouching = false;
+      if (!running && !userPausedManually) {
+        scheduleIdleResume();
+      }
+    }, { passive: true });
+    window.addEventListener("scroll", () => {
+      // 忽略自動滑動本身觸發的 scroll；僅在手動慣性滾動或拖曳捲軸時重設 2 秒倒數
+      if (running || userPausedManually || isTouching || isLightboxOpen()) return;
+      scheduleIdleResume();
+    }, { passive: true });
+    window.addEventListener("keydown", (e) => {
+      const scrollKeys = ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"];
+      if (scrollKeys.includes(e.key)) pauseForInteraction();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stop();
+      } else if (!userPausedManually && !isLightboxOpen() && !isAtBottom()) {
+        scheduleIdleResume();
+      }
+    });
+
+    if (enabled && !prefersReduced) {
+      startTimer = setTimeout(() => {
+        startTimer = null;
+        if (!userPausedManually && !isTouching && !isLightboxOpen() && !document.hidden) {
+          start();
+        }
+      }, delayMs);
+    }
+  }
+
+  /* ========================================================================
+     11. 即時編輯器 postMessage 橋接（供 editor.html 即時更新預覽）
      ======================================================================== */
   function initEditorBridge() {
     window.addEventListener("message", (event) => {
@@ -607,6 +796,7 @@
     initNavigationAndCopy();
     initMusicPlayer();
     initScrollReveal();
+    initAutoScroll();
     initEditorBridge();
   });
 })();

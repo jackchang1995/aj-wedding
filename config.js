@@ -11,6 +11,12 @@ window.WEDDING_CONFIG = {
   "brideEn": "Amber",
   "pageTitle": "A & J｜張永琛 & 李盈慧 婚禮邀請函 · 2027.03.13",
   "useWebOptimizedPhotos": true,
+  "autoScroll": {
+    "enabled": true,
+    "delayMs": 2200,
+    "resumeIdleMs": 2000,
+    "speedPxPerSec": 45
+  },
   "weddingDateISO": "2027-03-13T12:00:00+08:00",
   "calendar": {
     "year": 2027,

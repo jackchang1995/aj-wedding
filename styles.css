@@ -165,6 +165,53 @@ a {
   to { transform: rotate(360deg); }
 }
 
+.float-autoscroll {
+  position: absolute;
+  top: 62px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(152, 141, 126, 0.38);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+}
+
+.float-autoscroll:hover {
+  background: rgba(153, 0, 0, 0.8);
+}
+
+.float-autoscroll svg {
+  width: 17px;
+  height: 17px;
+}
+
+.float-autoscroll .icon-scroll-pause {
+  display: none;
+}
+
+.float-autoscroll.is-active {
+  background: rgba(153, 0, 0, 0.88);
+}
+
+.float-autoscroll.is-active .icon-scroll-play {
+  display: none;
+}
+
+.float-autoscroll.is-active .icon-scroll-pause {
+  display: block;
+}
+
+@media (hover: hover) {
+  .float-autoscroll:not(.is-active):hover .icon-scroll-play {
+    transform: translateY(1.5px);
+  }
+}
+
+.float-autoscroll .icon-scroll-play {
+  transition: transform 0.25s var(--ease-editorial);
+}
+
 .floating-bottom-right {
   position: absolute;
   right: 14px;
