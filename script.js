@@ -104,6 +104,27 @@
       }
     }
 
+    if (cfg.dressCode) {
+      renderLines("dc-desc", cfg.dressCode.description);
+      const swatchContainer = $("#dc-swatches");
+      if (swatchContainer && Array.isArray(cfg.dressCode.swatches)) {
+        swatchContainer.innerHTML = "";
+        cfg.dressCode.swatches.forEach((sw) => {
+          const item = document.createElement("div");
+          item.className = "dc-swatch-item";
+          const circle = document.createElement("span");
+          circle.className = "dc-swatch-circle";
+          circle.style.backgroundColor = sw.color || "#EBDAC6";
+          const name = document.createElement("span");
+          name.className = "dc-swatch-name";
+          name.textContent = sw.name || "";
+          item.appendChild(circle);
+          item.appendChild(name);
+          swatchContainer.appendChild(item);
+        });
+      }
+    }
+
     if (cfg.lineOA && cfg.lineOA.url) {
       const oaLink = $("#line-oa-link");
       const floatLine = $("#line-float");

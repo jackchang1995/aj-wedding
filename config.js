@@ -36,6 +36,23 @@ window.WEDDING_CONFIG = {
     "lat": 24.1788446,
     "lng": 120.6857648
   },
+  "dressCode": {
+    "enTitle": "Earth Tones",
+    "zhTitle": "大地色系",
+    "description": [
+      "邀請你穿上溫柔的大地色調",
+      "與春日的花、暖陽與微風相映",
+      "一同成為我們婚禮裡",
+      "最美好的一幅風景。"
+    ],
+    "swatches": [
+      { "name": "米杏色", "color": "#EBDAC6" },
+      { "name": "卡其色", "color": "#CAB892" },
+      { "name": "駝色", "color": "#B58255" },
+      { "name": "灰棕色", "color": "#8D7B6F" },
+      { "name": "咖啡棕", "color": "#674635" }
+    ]
+  },
   "lineOA": {
     "title": "婚禮專屬 LINE 官方帳號",
     "description": "加入好友接收婚禮最新通知、交通指引與婚宴精選相片分享",
@@ -45,58 +62,59 @@ window.WEDDING_CONFIG = {
   "timeline": [
     {
       "time": "#11:00",
-      "title": "婚禮簽到(拍貼機打卡)",
+      "title": "迎賓相聚・拍貼留念",
       "en": ""
     },
     {
       "time": "#11:30",
-      "title": "入席就坐",
+      "title": "歡喜入席",
       "en": ""
     },
     {
       "time": "#12:00",
-      "title": "婚禮午宴",
+      "title": "婚宴開席",
       "en": ""
     }
   ],
   "copy": {
     "heroEyebrow": "WELCOME TO OUR WEDDING",
     "heroScript": "Wedding Invitation",
-    "heroTagline": "COME CELEBRATE OUR FOREVER.",
+    "heroTagline": "A LOVE STORY IN SPRING",
     "openingPoem": [
-      "細碎的美好積攢成滿心歡喜",
-      "兜兜轉轉終於確定是彼此",
-      "我們決定以婚姻之名相守一生",
-      "誠摯邀請生命裡重要的你",
-      "前來見證這一場專屬我們的浪漫儀式"
+      "在漫長的歲月裡，有幸遇見彼此",
+      "從初見時的怦然心動",
+      "到如今的篤定與心安",
+      "我們決定，在春天許下一生的約定",
+      "誠摯邀請生命中重要的你",
+      "見證我們將相愛，寫成一生"
     ],
-    "countdownHeading": "誠邀見證，我們的永遠",
+    "countdownHeading": "與你相約，春暖花開時",
     "countdownScript": "Come celebrate our forever",
-    "countdownQuote": "/ 幸福是無數個微小而具體的瞬間 /",
-    "storyRightEn": "Legally certified,\nstarting a new life chapter.",
+    "countdownQuote": "/ 把三月的這一天，留給我們吧 /",
+    "storyRightEn": "You are my today and all of my tomorrows.",
     "storyLeftZh": [
-      "以愛相守",
-      "以心相伴",
+      "從你和我",
+      "到我們",
       "///"
     ],
     "storyProse": [
-      "把細碎的歡喜和漫長的溫柔",
-      "全都攢起來贈予你",
-      "從心動伊始，到白首不離"
+      "從前，約會結束總捨不得說再見",
+      "而往後的每一天",
+      "我們都可以牽著手說，走吧，回家"
     ],
-    "duoQuote": "/ 敬我們，敬餘生",
+    "duoQuote": "/ 敬我們，和往後的每一天",
     "closingScript": "Today tomorrow forever",
     "closingMessage": [
-      "我們各自做自己，也一起做「我們」",
-      "如果哪天不那麼浪漫",
-      "就先吃點東西，再接著浪漫",
-      "而我也答應你",
-      "在漫長的日子裡，一起走"
+      "今天，我們穿著西裝和禮服",
+      "在陽光下，牽著手轉了一圈",
+      "等我們八十歲的時候",
+      "就穿著睡衣和拖鞋",
+      "在客廳裡，再轉一圈吧"
     ],
     "footerEn": "Thank you for being part of our story.",
     "footerZh": [
-      "與我們一起",
-      "見證愛，分享愛，記住愛"
+      "這一天，我們將一生許給彼此",
+      "也將滿心的幸福，分享給你"
     ]
   },
   "photos": [

@@ -1166,6 +1166,96 @@ a {
 }
 
 /* ==========================================================================
+   8.2 DRESS CODE/ 婚禮穿搭（大地色系色票）
+   ========================================================================== */
+.sec-dresscode {
+  padding: 34px 24px 32px;
+  text-align: center;
+}
+
+.dc-en {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 2.2px;
+  color: var(--crimson);
+}
+
+.dc-zh-wrap {
+  margin: 14px auto 0;
+  max-width: 248px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.dc-rule {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(141, 123, 111, 0.45);
+}
+
+.dc-zh {
+  font-family: var(--font-handwriting);
+  font-size: 16.5px;
+  letter-spacing: 4px;
+  padding-left: 4px;
+  color: #5A4639;
+  white-space: nowrap;
+}
+
+.dc-swatches {
+  margin: 22px auto 24px;
+  max-width: 356px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.dc-swatch-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dc-swatch-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  margin-bottom: 8px;
+  border: 1px solid rgba(90, 70, 57, 0.16);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.28);
+}
+
+.dc-swatch-name {
+  font-size: 11.5px;
+  letter-spacing: 0.6px;
+  color: #5A4639;
+  white-space: nowrap;
+}
+
+@media (max-width: 370px) {
+  .dc-swatch-circle {
+    width: 44px;
+    height: 44px;
+  }
+  .dc-swatch-name {
+    font-size: 10.5px;
+  }
+}
+
+.dc-desc p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 2.35;
+  color: var(--ink);
+  letter-spacing: 0.6px;
+}
+
+/* ==========================================================================
    8.5 LINE/ 官方帳號專屬區塊
    ========================================================================== */
 .sec-line {
