@@ -595,7 +595,7 @@
     const scCfg = cfg.autoScroll || {};
     const enabled = scCfg.enabled !== false;
     const delayMs = Number.isFinite(scCfg.delayMs) ? scCfg.delayMs : 2200;
-    const resumeIdleMs = Number.isFinite(scCfg.resumeIdleMs) ? scCfg.resumeIdleMs : 2000;
+    const resumeIdleMs = Number.isFinite(scCfg.resumeIdleMs) ? scCfg.resumeIdleMs : 1500;
     const speedPxPerSec = Number.isFinite(scCfg.speedPxPerSec) ? scCfg.speedPxPerSec : 45;
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -717,7 +717,7 @@
         } else {
           userPausedManually = false;
           start();
-          showToast("已開啟自動滑動（手動滑動後停 2 秒自動繼續）");
+          showToast("已開啟自動滑動（手動滑動後停 1.5 秒自動繼續）");
         }
       });
     }

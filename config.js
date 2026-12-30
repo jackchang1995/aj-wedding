@@ -14,7 +14,7 @@ window.WEDDING_CONFIG = {
   "autoScroll": {
     "enabled": true,
     "delayMs": 2200,
-    "resumeIdleMs": 2000,
+    "resumeIdleMs": 1500,
     "speedPxPerSec": 45
   },
   "weddingDateISO": "2027-03-13T12:00:00+08:00",
